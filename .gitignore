@@ -1,0 +1,26 @@
+# Virtual environments & Python caches
+venv/
+legacy_env/
+**/venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Node dependencies
+**/node_modules/
+
+# Personal, non-code, and large files
+photos/
+Backups/
+Databases/
+oracle/
+Media/
+documents/
+WhatsApp Documents/
+Internshalla training app dev/
+kanishk_jain_resume.pdf
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

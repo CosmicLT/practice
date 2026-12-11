@@ -1,0 +1,128 @@
+https://jsfiddle.net/7vmhL906/1/
+
+
+code:
+
+const board = JXG.JSXGraph.initBoard('jxgbox', {
+    boundingbox: [-5, 5, 5, -5],
+    axis: true
+});
+
+const b = JXG.JSXGraph.initBoard('jxgbox1', {
+    boundingbox: [-5, 5, 5, -5],
+    axis: true
+});
+const a=[0,0];
+const o=[1,0];
+const c=[0,1];
+const d=[1,1];
+var p1=board.create('point',a, {name:'a', size:3});
+var p2=board.create('point',o, {name:'b', size:3});
+var p3=board.create('point',c, {name:'c', size:3});
+var p4=board.create('point',d, {name:'d', size:3});
+
+var square = board.create('polygon', [p1,p2, p4, p3], {
+    fillColor: 'lightblue', 
+    strokeColor: 'blue'
+});
+const h=[a[0]+2*a[1],a[0]];
+const g=[1,0];
+const f=[0,1];
+const j=[1,1];
+
+//var p5=b.create('point',[0+2*0,0], {name:'A', size:3});
+//var p6=b.create('point',[1+2*0,0], {name:'B', size:3});
+//var p7=b.create('point',[0+2*1,1], {name:'C', size:3});
+//var p8=b.create('point',[1+2*1,1], {name:'D', size:3});
+
+var p5=b.create('point',h, {name:'A', size:3});
+var p6=b.create('point',g, {name:'B', size:3});
+var p7=b.create('point',f, {name:'C', size:3});
+var p8=b.create('point',j, {name:'D', size:3});
+//  T(x, y) = (x + 2*y, y)
+const parallelogram = b.create('polygon', [p5, p6, p8, p7], {
+    fillColor: 'lightgreen', 
+    strokeColor: 'green'
+});
+ const h = [p1.X() + 2*p1.Y(), p1.Y()];
+
+
+
+
+
+working code 
+
+const board = JXG.JSXGraph.initBoard('jxgbox', {
+  boundingbox: [-5, 5, 5, -5],
+  axis: true
+});
+
+const b = JXG.JSXGraph.initBoard('jxgbox1', {
+  boundingbox: [-5, 5, 5, -5],
+  axis: true
+});
+var ax= 0
+var ay= 0
+var bx= 1
+var by=0 
+var cx= 0
+var cy= 1
+var dx= 1 
+var dy= 1
+var p1 = board.create('point', [ax,ay], { name: 'a', size: 3 });
+var p2 = board.create('point', [bx,by], { name: 'b', size: 3 });
+var p3 = board.create('point', [cx,cy], { name: 'c', size: 3 });
+var p4 = board.create('point', [dx,dy], { name: 'd', size: 3 });
+
+var square = board.create('polygon', [p1, p2, p4, p3], {
+  fillColor: 'lightblue',
+  strokeColor: 'blue'
+});
+// formula for tranforming square to parellelogram  T(x, y) = (x + 2*y, y)
+var hx = ax + 2*ay;
+var hy= ay;
+var gx = bx + 2 *by;
+var gy =  by;
+var fx = cx + 2 *cy 
+var fy = cy;
+var jx =dx + 2 *dy
+var jy= dy;
+var p5 = b.create('point', [hx,hy,], { name: 'A', size: 3 });
+var p6 = b.create('point', [gx,gy,], { name: 'B', size: 3 });
+var p7 = b.create('point', [fx,fy,], { name: 'C', size: 3 });
+var p8 = b.create('point', [jx,jy,], { name: 'D', size: 3 });
+
+const parallelogram = b.create('polygon', [p5, p6, p8, p7], {
+  fillColor: 'lightgreen',
+  strokeColor: 'green'
+});
+
+short 
+const board = JXG.JSXGraph.initBoard('jxgbox', { 
+    boundingbox: [-5, 5, 5, -5], axis:true
+});
+const b = JXG.JSXGraph.initBoard('jxgbox1', { 
+    boundingbox: [-5, 5, 5, -5], axis:true
+});
+var p1 = board.create('point',[0,0], {name:'a', size:3});
+var p2 = board.create('point',[2,0], {name:'b', size:3});
+var p3 = board.create('point',[0,2], {name:'c', size:3});
+var p4 = board.create('point',[2,2], {name:'d', size:3});
+var saquare=board.create('polygon',[p1,p2,p4,p3]);
+
+
+var p5=b.create('point',[p1.X() + 2*p1.Y(), p1.Y()], {name:'A', size:3});
+var p6=b.create('point',[p2.X() + 2*p2.Y(), p2.Y()], {name:'B', size:3});
+var p7=b.create('point',[p3.X() + 2*p3.Y(), p3.Y()], {name:'C', size:3});
+var p8=b.create('point',[p4.X() + 2*p4.Y(), p4.Y()], {name:'D', size:3});
+
+
+//  T(x, y) = (x + 2*y, y)
+const parallelogram = b.create('polygon', [p5, p6, p8, p7], {
+    fillColor: 'lightgreen', 
+    strokeColor: 'green'
+});
+
+
+
+

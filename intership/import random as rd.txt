@@ -1,0 +1,137 @@
+import random as rd
+import numpy as np
+
+import pyrope
+from pyrope import Problem, InputField
+from pyrope.widgets import Text
+
+class MyFirstExercise(pyrope.Exercise):
+    
+    context = 'Grundkurs Stochastik'
+    def setup(self):
+        a=rd.randint(-9,+9)
+        b=rd.randint(-9,+9)
+        c=complex(a,b)
+        ans=1/c
+        rans=np.real(ans)
+        ians=np.imag(ans)
+    
+    def problem(self):
+        return  Problem (
+           'Let complex number be %d\n\n',c,'calc the inverse '
+           'real part ',
+            rans_ = InputField(float),
+           'imaginary part',
+            iams_ = InputField(float)
+)
+
+
+
+   def the_solution(self):    # prefix 'the_' indicates uniqueness , for writing the solution for the problem
+        D=((A[0]*A[3])-(A[1]*A[2]))
+        return D
+     def scores(self, answer):
+        if answer == D:
+            return (100, 100)  # read "100 of 100"
+        else:
+            return (0, 100)  # read "0 of 100"
+
+
+
+
+class Fourtywo(pyrope.Exercise):
+    
+    def parameters(self):
+        a = rd.randint(-9,+9)
+        b = rd.randint(-9,+9)
+        c = rd.randint(-9,+9)
+        d = rd.randint(-9,+9)
+        
+        A=[a,b,c,d]
+        D=((A[0]*A[3])-(A[1]*A[2]))
+        return {'A':A,'determinant':D}
+    def problem(self):
+        return pyrope.Problem('''
+            Calculate the determinant of the matrixA=$<<A>>$\n  
+.
+
+          determinant=<<determinant>>
+            ''',
+            determinant=pyrope.Natural()
+        ) # for writing the problem
+
+problem:
+IllPosedError: Unable to determine maximal score for input field 'determinant'.
+
+
+working code 
+D=0
+class Fourtywo(pyrope.Exercise):
+    
+    def parameters(self):
+        a = rd.randint(-9,+9)
+        b = rd.randint(-9,+9)
+        c = rd.randint(-9,+9)
+        d = rd.randint(-9,+9)
+        
+        A=[a,b,c,d]
+        D=((A[0]*A[3])-(A[1]*A[2]))
+        return {'A':A,'determinant':D}
+    def problem(self):
+        return pyrope.Problem('''
+            Calculate the determinant of the matrixA=$<<A>>$\n  
+.
+
+          determinant=<<determinant>>
+            ''',
+            determinant=pyrope.Natural()
+        ) # for writing the problem
+    def scores(self, determinant):
+        if determinant == D:
+            return (100, 100)  # read "100 of 100"
+        else:
+            return (0, 100)  # read "0 of 100"
+
+derivation 
+
+import random as rd 
+import numpy as np
+import pyrope 
+import sympy as sp 
+from pyrope.widgets import Text
+
+#x⋅y = x*y ,xand= x/y ,xand = x^y
+
+
+
+class derevation(pyrope.Exercise):
+    def parameters(self):
+        a=rd.randint(-9,+9)
+        b=rd.randint(-9,+9)
+        c=rd.randint(-9,+9)
+        x = sp.symbols('x')  
+        A=(a*x+b)**c 
+        # First derivative  
+        B=sp.diff(A, x)  
+        #fprim=complex(1,1)
+        # Second derivative  
+        C = sp.diff(B, x)  
+#        return {'A':A,'fprim ':fprim,' fdoubleprime': fdoubleprime}
+        return {'A':A,'C':C,'B':B,}
+        
+          
+    def problem(self):
+        return pyrope.Problem('''
+            Determine the first two derivatives of the following function using the chain rule.
+            f(x)= $<<A>>$\n 
+            $f'(x)=$ <<B_>>\n 
+            $f''(x)=$ <<C_>>\n 
+            ''',
+            B_=pyrope.Expression(),
+            C_=pyrope.Expression()
+#           fprim_=pyrope.Complex(elementwise=True),
+  #           fdoubleprime_=Expression(elementwise=True),
+
+        ) # for writing the problem
+
+    

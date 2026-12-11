@@ -1,0 +1,29 @@
+Complex numbers \(\mathbb C\) are introduced in order to be able to perform calculations that are not possible with the real numbers \(\mathbb R\) we know.
+
+Typical example: extracting roots from negative numbers.
+
+For example, instead of complex numbers one could also say numbers of the plane .
+
+In addition to the conventional real axis (\(x\)-axis), there is the imaginary axis (\(y\)-axis).
+
+The \(x\)-coordinate of a complex number \(z\) is then called the real part and the \(y\)-coordinate is called the imaginary part :
+
+The figure shows a complex number \(z\). It has the coordinates \((a,b)\) or \(\mathrm{Re}(z)=a\) and \(\mathrm{Im}(z)=b\).
+
+The complex number with the coordinates \((0,1)\) is called an imaginary unit . Symbol: \(\mathrm i\)
+
+Therefore, instead of the coordinate notation \(z=(\mathrm{Re}(z),\mathrm{Im}(z))\) one also uses the following notation: \(z=\mathrm{Re}(z)+\mathrm{Im}(z)\mathrm i\).
+
+There is a small special rule when multiplying complex numbers.
+
+The imaginary unit should be the number \(z\) for which \(z^2=-1\) is true. So \(\mathrm i^2=-1\) is what we need to consider.
+
+Now we can multiply two complex numbers as follows. The result is of course again a complex number:
+
+\(\large\quad (a+b\mathrm i)\cdot(c+d\mathrm i)=ac+ad\mathrm i+bc\mathrm i+bd\mathrm i^2=ac+ad\mathrm i+bc\mathrm i-bd=(ac-bd)+(ad+bc)\mathrm i\).
+
+So we multiply normally (distributive property) and then replace \(\mathrm i^2\) by \(-1\).
+
+Now let us be given two complex numbers, namely \(z_1={z1}\) and \(z_2={z2}\).
+
+Aufgabe: \(\quad z_1\cdot z_2=({z1})\cdot({z2})=\)  \(+\)  \(\mathrm i\)

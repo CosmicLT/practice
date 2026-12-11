@@ -1,0 +1,35 @@
+f(x)=⎧⎩⎨⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪4x2+9x+2x+2falls x≤4
+
+
+
+
+f(x)={4x2+9x+2x+2 falls x≤4 ,17ex−4 falls 4<x<7  ,342 falls x≥7
+What is the limit at the point x0 = -2?
+
+import sympy as sp  
+import random as rd
+import pyrope
+f=0
+
+class function1(pyrope.Exercise):
+    def parameters(self):
+        x = sp.symbols('x')  
+        f = sp.Piecewise(  
+    (rd.randint(-9,+9)*x**rd.randint(-9,+9) + rd.randint(-9,+9)*x + rd.randint(-9,+9), x <= rd.randint(-9,+9)),  
+    (rd.randint(-9,+9)*sp.exp(x) - rd.randint(-9,+9), (x > rd.randint(-9,+9)) & (x < rd.randint(-9,+9))),  
+    (rd.randint(-9,+9), x >= rd.randint(-9,+9))  
+      )  
+        x0 = rd.randint(-9,+9) 
+        limit_value = float(sp.limit(f, x, x0))
+        return{'f':f,'x0':x0,'limit': limit_value}
+    
+    def problem(self):
+        return pyrope.Problem('''
+        Exists for the function f(x)= $<<f>>$\n
+           at the point x0=$<<x0>>$ the limit? <<limit_>>
+            ''',
+            limit_=pyrope.Real(),
+       )
+    def solution(self):
+        limit_value =  float(sp.limit(f, x, x0))
+        return limit_value

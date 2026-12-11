@@ -1,0 +1,23 @@
+1P -- Differential equations: constant coefficients of 3rd order -- specification FS (with variation, 3-level feedback, NR gap)
+1P – Differentialgleichungen: konstante Koeffizienten 3. Ordnung – Spezifikation FS (mit Variation, 3-Level-Rückkopplung, NR-Lücke)
+Points: 1 No answer
+Determine all (if necessary also complex) solutions of the corresponding characteristic equation and then use them to determine a fundamental system of solutionsand= and(x)
+the homogeneous linear differential equation
+
+and′′′−3and′′+3and′- and=0
+y′′′−2y′′=0
+    
+Enter the set of all solutions of the corresponding characteristic equation in the following field.
+{ lambda1, ... }
+ 
+Enter the set of fundamental solutions determined in the following field. 
+{ f1(x), ... }
+ 
+Notes on entering formulas:  
+
+i = %i
+x⋅y = x*y
+xand = x/y
+xand = x^y
+andxyWith = exp(x*y*z)
+ln(xy) = log(x*y)

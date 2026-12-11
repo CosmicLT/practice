@@ -1,0 +1,167 @@
+derivatie upto 2
+import random as rd 
+import numpy as np
+import pyrope 
+import sympy as sp 
+from pyrope.widgets import Text
+
+
+#x⋅y = x*y ,xand= x/y ,xand = x^y
+B=0
+C=0
+
+
+class derevation(pyrope.Exercise):
+    def parameters(self):
+        a=rd.randint(-9,+9)
+        b=rd.randint(-9,+9)
+        c=rd.randint(-9,+9)
+        self.x = sp.symbols('x')  
+        A=(a*x+b)**c 
+        # First derivative  
+        B=sp.diff(A, x)  
+        #fprim=complex(1,1)
+        # Second derivative  
+        C = sp.diff(B, x)  
+#        return {'A':A,'fprim ':fprim,' fdoubleprime': fdoubleprime}
+        return {'A':A,'C':C,'B':B,}
+        
+          
+    def problem(self):
+        return pyrope.Problem('''
+            Determine the first two derivatives of the following function using the chain rule.
+            f(x)= $<<A>>$\n 
+            $f'(x)=$ <<B_>>\n 
+            $f''(x)=$ <<C_>>\n 
+            ''',
+            B_=pyrope.Expression(symbols='x'),
+            C_=pyrope.Expression(symbols='x'),
+                              
+            
+#           fprim_=pyrope.Complex(elementwise=True),
+  #           fdoubleprime_=Expression(elementwise=True),
+
+        ) # for writing the problem
+    print(B),
+    def score(self,B_,C_):
+        if(B_== B and c_== C):
+              return (2,2)
+        elif(B_== B or c_== C):
+              return (1,2)
+        else: 
+            return 0
+
+
+
+function 
+
+
+
+f(x)={4x2+9x+2x+2  falls x≤4 ,
+                17ex−4  falls 4<x<7  ,
+                342   falls x≥7
+What is the limit at the point x0 = -2?
+
+python code
+ 
+import sympy as sp  
+import random as rd
+import pyrope
+f=0
+
+class function1(pyrope.Exercise):
+    def parameters(self):
+        x = sp.symbols('x')  
+        f = sp.Piecewise(  
+    (rd.randint(-9,+9)*x**rd.randint(-9,+9) + rd.randint(-9,+9)*x + rd.randint(-9,+9), x <= rd.randint(-9,+9)),  
+    (rd.randint(-9,+9)*sp.exp(x) - rd.randint(-9,+9), (x > rd.randint(-9,+9)) & (x < rd.randint(-9,+9))),  
+    (rd.randint(-9,+9), x >= rd.randint(-9,+9))  
+      )  
+        x0 = rd.randint(-9,+9) 
+        limit_value = float(sp.limit(f, x, x0))
+        return{'f':f,'x0':x0,'limit': limit_value}
+    
+    def problem(self):
+        return pyrope.Problem('''
+        Exists for the function f(x)= $<<f>>$\n
+           at the point x0=$<<x0>>$ the limit? <<limit_>>
+            ''',
+            limit_=pyrope.Real(),
+       )
+    def solution(self):
+        limit_value =  float(sp.limit(f, x, x0))
+        return limit_value
+ 
+
+determinant      
+
+D=0
+class Fourtywo(pyrope.Exercise):
+    
+    def parameters(self):
+        a = rd.randint(-9,+9)
+        b = rd.randint(-9,+9)
+        c = rd.randint(-9,+9)
+        d = rd.randint(-9,+9)
+        
+        A=[a,b,c,d]
+        D=((A[0]*A[3])-(A[1]*A[2]))
+        return {'A':A,'determinant':D}
+    def problem(self):
+        return pyrope.Problem('''
+            Calculate the determinant of the matrixA=$<<A>>$\n  
+.
+
+          determinant=<<determinant>>
+            ''',
+            determinant=pyrope.Natural()
+        ) # for writing the problem
+    def scores(self, determinant):
+        if determinant == D:
+            return (100, 100)  # read "100 of 100"
+        else:
+            return (0, 100)  # read "0 of 100"
+
+derivation 
+
+import random as rd 
+import numpy as np
+import pyrope 
+import sympy as sp 
+from pyrope.widgets import Text
+
+#x⋅y = x*y ,xand= x/y ,xand = x^y
+
+
+
+class derevation(pyrope.Exercise):
+    def parameters(self):
+        a=rd.randint(-9,+9)
+        b=rd.randint(-9,+9)
+        c=rd.randint(-9,+9)
+        x = sp.symbols('x')  
+        A=(a*x+b)**c 
+        # First derivative  
+        B=sp.diff(A, x)  
+        #fprim=complex(1,1)
+        # Second derivative  
+        C = sp.diff(B, x)  
+#        return {'A':A,'fprim ':fprim,' fdoubleprime': fdoubleprime}
+        return {'A':A,'C':C,'B':B,}
+        
+          
+    def problem(self):
+        return pyrope.Problem('''
+            Determine the first two derivatives of the following function using the chain rule.
+            f(x)= $<<A>>$\n 
+            $f'(x)=$ <<B_>>\n 
+            $f''(x)=$ <<C_>>\n 
+            ''',
+            B_=pyrope.Expression(),
+            C_=pyrope.Expression()
+#           fprim_=pyrope.Complex(elementwise=True),
+  #           fdoubleprime_=Expression(elementwise=True),
+
+        ) # for writing the problem
+
+    

@@ -1,0 +1,10 @@
+Student Name: Kanishk Jain 
+course: BTECH
+
+
+list of work participated in 
+
+*  jsx help documentation
+*  jsx mininmal example 
+*  pyrope exercise creation 
+*  onyx exercise conversion to python code 

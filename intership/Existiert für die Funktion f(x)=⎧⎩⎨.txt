@@ -1,0 +1,93 @@
+ Existiert für die Funktion f(x)=⎧⎩⎨⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪⎪
+7x2+32x+16
+x+4
+
+46ex−6
+
+924
+falls x≤6
+
+falls 6<x<9
+
+falls x≥9 an der Stelle x0=−4 der Grenzwert?
+
+
+
+
+import numpy as np  
+import matplotlib.pyplot as plt  
+
+# Define the function representing the differential equation  
+def dydx(x, y):  
+    return 16 * x**3 * y  
+
+# Initial conditions  
+x0 = 0       # Initial value for x  
+y0 = 1       # Initial value for y, where c = 1  
+x_end = 2    # End value for x  
+num_steps = 100  # Number of steps for numerical integration  
+
+# Create an array of x values  
+x_values = np.linspace(x0, x_end, num_steps)  
+y_values = np.zeros(num_steps)  
+y_values[0] = y0  
+
+# Use Euler's method for numerical integration  
+dx = (x_end - x0) / (num_steps - 1)  
+for i in range(1, num_steps):  
+    y_values[i] = y_values[i-1] + dydx(x_values[i-1], y_values[i-1]) * dx  
+
+# Plot the results  
+plt.plot(x_values, y_values, label='y(x)', color='blue')  
+plt.title("Solution of the ODE y' = 16x³y")  
+plt.xlabel("x")  
+plt.ylabel("y")  
+plt.legend()  
+plt.grid(True)  
+plt.show()  
+
+
+
+import sympy as sp  
+
+# Define the variables  
+y = sp.Function('y')  
+x = sp.symbols('x')  
+
+# Define the differential equation (dy/dx = f(x)*g(y))  
+# Example: dy/dx = x * y  
+f = x  
+g = y(x)  
+
+# Set up the equation  
+diff_eq = sp.Eq(sp.Derivative(y(x), x), f * g)  
+
+# Separate the variables  
+separated_eq = sp.separatevars(diff_eq)  
+
+# Integrate both sides  
+lhs = sp.integrate(1/g, y(x))  # Left hand side integration  
+rhs = sp.integrate(f, x)        # Right hand side integration  
+
+# Combine results  
+constant = sp.symbols('C')  
+general_solution = sp.Eq(lhs, rhs + constant)  
+
+print("General Solution: ", general_solution) 
+
+
+import numpy as np  
+
+def f(x):  
+    if x <= 6:  
+        return 7 * x**2 + 32 * x + 16  
+    elif 6 < x < 9:  
+        return x + 446 * np.exp(x) - 6924  
+    else:  
+        return None  # Or you can define a specific behavior for x ≥ 9  
+
+# Evaluate the function at x = -4  
+x0 = -4  
+limit_value = f(x0)  
+
+print(f"The value of the function at x = {x0} is: {limit_value}")

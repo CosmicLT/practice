@@ -1,0 +1,19 @@
+-m pyrope run
+ venv\scripts\activate
+jupyter notebook
+
+how write a question in pyrope
+class FourtyTwo(pyrope.Exercise):
+
+    def problem(self):
+        return pyrope.Problem('''
+            What is the answer to the Ultimate Question of Life, The Universe,
+            and Everything?
+
+            <<answer>>
+            ''',
+            answer=pyrope.Natural()
+        ) # for writing the problem
+
+    def the_solution(self):    # prefix 'the_' indicates uniqueness , for writing the solution for the problem
+        return 42
